@@ -1,0 +1,16 @@
+@url=http://localhost:6000
+
+### Obtener figuras cargadas
+GET {{url}}/figuras
+
+### Obtener por id
+GET {{url}}/figuras/1
+
+### POST para cargar figura 
+POST {{url}}/figuras
+Content-Type: application/json
+
+{
+    "base": 10,
+    "altura":12
+}
