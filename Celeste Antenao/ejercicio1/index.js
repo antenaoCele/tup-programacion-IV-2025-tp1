@@ -31,6 +31,10 @@ app.post("/figuras", (req, res) => {
         return res.status(400).json({ success: false, mensaje: "Debes ingresar numeros positivos mayores que cero" });
     }
 
+    if (isNaN(altura) || isNaN(base)) {
+        return res.status(400).json({ success: false, mensaje: "Debes ingresar solo numeros" });
+    }
+
     const superficie = base * altura
     const perimetro = 2 * (base + altura)
 

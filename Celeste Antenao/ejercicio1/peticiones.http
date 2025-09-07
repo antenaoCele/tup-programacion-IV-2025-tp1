@@ -11,6 +11,6 @@ POST {{url}}/figuras
 Content-Type: application/json
 
 {
-    "base": 10,
-    "altura":12
+    "base": 12,
+    "altura": 12
 }
