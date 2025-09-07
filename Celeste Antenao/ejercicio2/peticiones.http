@@ -8,19 +8,19 @@ POST {{url}}/alumnos
 Content-Type: application/json
 
 {
-    "nombre": "Lucas Selva ",
-    "nota1": 20,
+    "nombre": "NAZA",
+    "nota1": 10,
     "nota2": 10,
     "nota3": 7
 }
 
 ### PUT para modificar alumno
-PUT {{url}}/alumnos/2
+PUT {{url}}/alumnos/1
 Content-Type: application/json
 
 {
-    "nombre": "Antenao Celeste",
-    "nota1": 8,
+    "nombre": "CELE",
+    "nota1": 10,
     "nota2": 7,
     "nota3": 7
 }

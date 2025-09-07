@@ -1,11 +1,3 @@
-// Realizar una API con ExpressJS que gestione el listado de alumnos de una materia.
-// Guardar el nombre del alumno y tres notas en un arreglo interno. Verificar en la
-// API al momento de crear/modificar que no se repitan alumnos con el mismo nombre.
-// En el momento de consultar por las notas de un alumno indicar también el promedio
-// y si está reprobado (promedio menor a 6) aprobado (promedio de 6 o 7) o
-// promocionado (promedio de 8 o más). Este dato no debe ser guardado en el arreglo
-// interno.
-
 import express from 'express';
 const app = express();
 const port = 5000;
@@ -65,16 +57,39 @@ app.put("/alumnos/:id", (req, res) => {
     const id = parseInt(req.params.id);
     const index = alumnos.findIndex(alumno => alumno.id === id);
 
+    //ENCONTRANDO ALUMNO
     if (index === -1) {
         return res.status(404).json({ success: false, mensaje: "Alumno no encontrado" });
     }
 
-    const { nombre, nota1, nota2, nota3 } = req.body;
-    if (!nombre || !nota1 || !nota2 || !nota3) {
-        return res.status(400).json({ success: false, mensaje: "Debe enviar los datos a actualizar" });
+    //Validando lo que ingresa por el body
+    let { nombre, nota1, nota2, nota3 } = req.body;
+
+    if (!nombre || nota1 === undefined || nota2 === undefined || nota3 === undefined) {
+        return res.status(400).json({ success: false, mensaje: "Debes enviar los datos a actualizar" });
     }
 
-    const existe = alumnos.some(alumno => alumno.nombre.toLowerCase() === nombre.toLowerCase());
+    nota1 = Number(nota1);
+    nota2 = Number(nota2);
+    nota3 = Number(nota3);
+    if (isNaN(nota1) || isNaN(nota2) || isNaN(nota3)) {
+        return res.status(400).json({ success: false, mensaje: "Las notas deben ser números" });
+    }
+
+
+    if (nota1 < 1 || nota1 > 10 || nota2 < 1 || nota2 > 10 || nota3 < 1 || nota3 > 10) {
+        return res.status(400).json({ success: false, mensaje: "Las notas deben estar entre 1 y 10" });
+    }
+
+    nombre = nombre.trim();
+    if (nombre === "") {
+        return res.status(400).json({ success: false, mensaje: "El nombre no puede estar vacío" });
+    }
+
+    const existe = alumnos.some((alumno, i) =>
+        alumno.nombre.toLowerCase() === nombre.toLowerCase() && i !== index
+    );
+
     if (existe) {
         return res.status(400).json({ success: false, mensaje: "El alumno ya existe" });
     }
@@ -94,7 +109,7 @@ app.get('/alumnos', (req, res) => {
             nota1: alumno.nota1,
             nota2: alumno.nota2,
             nota3: alumno.nota3,
-            promedio: promedio.toFixed(2),
+            promedio,
             condicion: promedio < 6
                 ? "Reprobado"
                 : (promedio < 8 ? "Aprobado" : "Promocionado")
