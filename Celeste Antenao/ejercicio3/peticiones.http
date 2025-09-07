@@ -1,0 +1,26 @@
+@url=http://localhost:6000
+
+### Obtener tareas cargadas
+GET {{url}}/tareas
+
+### Obtener tareas por filtro segun su estado
+GET {{url}}/tareas?estado=false
+
+### POST para cargar nueva tarea
+POST {{url}}/tareas
+Content-Type: application/json
+
+{
+    "nombre": "Hacer tp de programacion",
+    "estado": true
+}
+
+
+### PUT para modificar tarea
+PUT {{url}}/tareas/1
+Content-Type: application/json
+
+{
+    "nombre": "Hacer tp de programacion",
+    "estado": false
+}
