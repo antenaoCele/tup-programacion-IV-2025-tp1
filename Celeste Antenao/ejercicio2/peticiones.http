@@ -1,0 +1,26 @@
+@url=http://localhost:5000
+
+### Obtener alumnos cargadas
+GET {{url}}/alumnos
+
+### POST para cargar nuevo alumno 
+POST {{url}}/alumnos
+Content-Type: application/json
+
+{
+    "nombre": "Lucas Selva ",
+    "nota1": 20,
+    "nota2": 10,
+    "nota3": 7
+}
+
+### PUT para modificar alumno
+PUT {{url}}/alumnos/2
+Content-Type: application/json
+
+{
+    "nombre": "Antenao Celeste",
+    "nota1": 8,
+    "nota2": 7,
+    "nota3": 7
+}
